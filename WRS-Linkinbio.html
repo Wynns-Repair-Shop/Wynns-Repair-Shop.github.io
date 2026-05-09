@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Wynn's Repair Shop</title>
+<link href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap' rel='stylesheet'>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #0d0d0d;
+    background-image: radial-gradient(ellipse at 20% 20%, #1a1a2e 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 80%, #0f1923 0%, transparent 60%);
+    font-family: 'DM Sans', sans-serif;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .logo-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid #e85d04;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #e85d04;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 3rem;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: #fff;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+
+  .link-card:hover {
+    background: #222;
+    transform: translateY(-2px);
+  }
+
+  .link-card.facebook:hover { border-color: #1877F2; }
+  .link-card.tiktok:hover { border-color: #fff; }
+  .link-card.instagram:hover { border-color: #E1306C; }
+
+  .link-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-icon.fb { background: #1877F2; }
+  .link-icon.tt { background: #000; border: 1px solid #333; }
+  .link-icon.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
+  .link-text { flex: 1; }
+  .link-name { font-weight: 600; font-size: 15px; }
+  .link-handle { font-size: 12px; color: #666; margin-top: 2px; }
+
+  .link-arrow { color: #444; font-size: 18px; }
+
+  .qr-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: #aaa;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .qr-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qr-card img {
+    width: 100%;
+    max-width: 110px;
+    border-radius: 6px;
+    background: #fff;
+    padding: 4px;
+    display: block;
+  }
+
+  .qr-label {
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e85d04;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+    letter-spacing: 0.5px;
+  }
+
+  .dl-btn:hover { background: #c94f03; }
+
+  .footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 12px;
+    color: #444;
+  }
+</style>
+</head>
+<body>
+<div class='page'>
+
+  <div class='header'>
+    <div class='logo-ring'>WRS</div>
+    <h1>Wynn's Repair Shop</h1>
+    <p class='tagline'>Follow us on social media</p>
+  </div>
+
+  <div class='links'>
+
+    <a class='link-card facebook' href='https://www.facebook.com/profile.php?id=61579444514834' target='_blank' rel='noopener'>
+      <div class='link-icon fb'>
+        <svg width='22' height='22' viewBox='0 0 24 24' fill='#fff'><path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/></svg>
+      </div>
+      <div class='link-text'>
+        <div class='link-name'>Facebook</div>
+        <div class='link-handle'>Wynn's Repair Shop</div>
+      </div>
+      <span class='link-arrow'>›</span>
+    </a>
+
+    <a class='link-card tiktok' href='https://www.tiktok.com/@wynnsrepairshop' target='_blank' rel='noopener'>
+      <div class='link-icon tt'>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='#fff'><path d='M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'/></svg>
+      </div>
+      <div class='link-text'>
+        <div class='link-name'>TikTok</div>
+        <div class='link-handle'>@wynnsrepairshop</div>
+      </div>
+      <span class='link-arrow'>›</span>
+    </a>
+
+    <a class='link-card instagram' href='https://www.instagram.com/wynnsrepairshop/' target='_blank' rel='noopener'>
+      <div class='link-icon ig'>
+        <svg width='20' height='20' viewBox='0 0 24 24' fill='#fff'><path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z'/></svg>
+      </div>
+      <div class='link-text'>
+        <div class='link-name'>Instagram</div>
+        <div class='link-handle'>@wynnsrepairshop</div>
+      </div>
+      <span class='link-arrow'>›</span>
+    </a>
+
+  </div>
+
+  <div class='qr-section'>
+    <h2>Scan to Follow</h2>
+    <div class='qr-grid'>
+
+      <div class='qr-card'>
+        <img src='data:image/png;base64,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' alt='Facebook QR code'>
+        <div class='qr-label'>Facebook</div>
+      </div>
+
+      <div class='qr-card'>
+        <img src='data:image/png;base64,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' alt='TikTok QR code'>
+        <div class='qr-label'>TikTok</div>
+      </div>
+
+      <div class='qr-card'>
+        <img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAYAAAB5fY51AAAAAklEQVR4AewaftIAAApVSURBVO3BgZEkR5IEQfeQ5p9l+2Ug614SWz0TgKmWPyJJC0wkaYmJJC0xkaQlJpK0xESSlphI0hITSVpiIklLTCRpiYkkLTGRpCUmkrTERJKWmEjSEp/8A23zbwHkSducALnVNidA3tA2t4CctM0JkFttcwLkpG2eADlpm1tATtrmBMiTtvm3AHJjIklLTCRpiYkkLTGRpCUmkrTERJKW+OQlQH6btnlD29wCsknbnAB5A5CTtvlt2ubbgPw2bfO3TSRpiYkkLTGRpCUmkrTERJKWmEjSEhNJWuKTH9I2bwCySdvcAHILyEnbvKFtNgHyhrb5trZ5A5Bvm0jSEhNJWmIiSUtMJGmJiSQtMZGkJT7R/wuQk7Z5A5BbbXMDyK22uQHkSducADlpmydt821AdG8iSUtMJGmJiSQtMZGkJSaStMREkpb4RP8YkJO2+QlATtrmpG2eAPnb2uZW25wA0b/LRJKWmEjSEhNJWmIiSUtMJGmJiSQtMZGkJT75IUA2aZsTIL9N29wA8m1A/k3a5gaQNwD5t5hI0hITSVpiIklLTCRpiYkkLTGRpCU+eUnb6H8DctI2J0BuATlpmydAbgA5aZsnQE7a5gTIk7Y5AXLSNk+AnLTNG9rmv2AiSUtMJGmJiSQtMZGkJSaStMREkpYof0T/U9vcAPKkbU6AvKFtbgH5TdrmFpBva5sTIHo2kaQlJpK0xESSlphI0hITSVpiIklLTCRpiU9+SNu8AchJ25wAuQXkFpCTtjkB8qRtToDcapu/DciTtjkBcqttbgB5Q9u8AcittnkDkBsTSVpiIklLTCRpiYkkLTGRpCUmkrRE+SOX2uYNQP4r2ubbgLyhbX4TILfa5gTIrba5BeSkbU6APGmbEyC/yUSSlphI0hITSVpiIklLTCRpiYkkLfHJf0jbnAC51TZvAHKrbU7a5haQEyA32uYJkJO2udU2N9rmDUCetM0JkJO2eUPb3AJyYyJJS0wkaYmJJC0xkaQlJpK0xESSlphI0hLlj/yAtrkB5L+ibU6A3GqbEyBvaJs3APm2tnkC5KRtToA8aZsTIP8FE0laYiJJS0wkaYmJJC0xkaQlJpK0xCf/QNv8Nm1zA8iTtjkB8gYgt9rmBMhJ2zwBctI2bwBy0jYnQG61zRuAnLTNG9rmJwD52yaStMREkpaYSNISE0laYiJJS0wkaYlP/mWAvAHIG9rmDUBuALkF5KRtToD8hLY5AXLSNrfa5haQG0CetM0NIN82kaQlJpK0xESSlphI0hITSVpiIklLTCRpiU/+ASAnbXMLyEnb/AQg3wbkpG2etM0JkJO2eQOQk7a5BeQNbXMC5Enb3ADypG1uALkF5FbbnAC5MZGkJSaStMREkpaYSNISE0laYiJJS3zyD7TNLSA3gLyhbX4CkBtAlLTNLSDfBuSkbZ4AOWmbk7Z5AuRG2zwB8rdNJGmJiSQtMZGkJSaStMREkpaYSNISnyzTNm8A8qRtToCctM0tICdt8wYgT9rmbwPyE9rmDUDe0Dbf1ja32uYEyI2JJC0xkaQlJpK0xESSlphI0hITSVpiIklLfPJD2uYEyBuA3AJyA8iTtjlpmxMgT9rmBMi3tc0JkCdtcwPIG4DcaptbQE7a5gTIG4B820SSlphI0hITSVpiIklLTCRpiYkkLVH+yAva5haQk7Z5AuSkbW4BudE2t4CctM0TIG9omxMgJ21zC8i3tc1vA+RG2/w2QG5MJGmJiSQtMZGkJSaStMREkpaYSNISn/wQICdt8wYgb2ibEyBP2uYGkFttcwvIDSAnbfOkbU6A3GqbEyC32uYEyEnb3GqbW0C2mEjSEhNJWmIiSUtMJGmJiSQtMZGkJcofeUHbbALkSducADlpm58A5EbbbALkpG1+GyAnbbMJkG+bSNISE0laYiJJS0wkaYmJJC0xkaQlJpK0xCf/QNvcAnKjbW4BOWmbNwB5Q9vcapsTIE/a5gTISdu8oW1uATlpm1tA3gDkpG1OgDxpmxMgJ23zBMjfNpGkJSaStMREkpaYSNISE0laYiJJS3zyEiC32uYWkJO2uQXk29rmBMiTtvm2tjkBctI2T4DcaJuf0DYnQE6APGmbEyC3gJy0za22OQFyYyJJS0wkaYmJJC0xkaQlJpK0xESSlih/5FLbvAHISds8AfJtbXMC5EnbfBuQk7Z5AuSkbW4AedI2bwByo22eALnRNk+AnLTNCZA3tM0tIDcmkrTERJKWmEjSEhNJWmIiSUtMJGmJiSQt8clLgNxqmze0zQmQnwDkpG1OgLwByJO2OQFy0jYnbfMEyG8C5Ce0zY22+beYSNISE0laYiJJS0wkaYmJJC0xkaQlyh+51DYnQH5C25wA+ba2eQLkpG1uATlpm28DctI2t4DcapsTIG9omxMgt9rmBMiTtjkB8ptMJGmJiSQtMZGkJSaStMREkpaYSNISn/yQtjkBctI2T4CctM0JkDcAedI2vwmQJ21zAuQGkCdtc9I2J0CeADlpmzcAudU2bwDyhrY5AXJjIklLTCRpiYkkLTGRpCUmkrTERJKWmEjSEp/8Qm1zq21OgNxqmxtAngB5Q9ucADlpm29rmydATtrmVtucADlpmze0zRMgN9rmCZAbbfNtE0laYiJJS0wkaYmJJC0xkaQlJpK0xCfLALnVNm8A8oa2OQHyBMhJ27yhbU6AbNI2t4CctM2ttnlD27wByN82kaQlJpK0xESSlphI0hITSVpiIklLfPIPALkF5NuA3GqbG21zC8hJ29wCctI2T4D8bUBuATlpmydAbrTNG4C8oW2eALnRNt82kaQlJpK0xESSlphI0hITSVpiIklLTCRpifJHLrXNvwWQ36ZtToD8hLa5AeRW29wA8qRtToC8oW1OgDxpmxMgJ21zC8hJ29wCcmMiSUtMJGmJiSQtMZGkJSaStMREkpb45CVAfpu2+ba2eQLkBMhJ2zwB8m1AfpO2eUPbPAHyBiBvAPIGIH/bRJKWmEjSEhNJWmIiSUtMJGmJiSQt8ckPaZs3AHlD25wAOQHypG1OgHxb2/w2QN7QNidtc6ttbrTNb9M2t9rmBMiNiSQtMZGkJSaStMREkpaYSNISE0laYiJJS3yiHwXk29rmBMittjkBctI2T4C8Aci3tc0JkCdtcwLkpG2etM0NIN82kaQlJpK0xESSlphI0hITSVpiIklLfKIf1TYnQE6APGmbEyAnbfMEyI22OQHypG1OgJy0zRuA3AJy0jZPgJy0zQmQn9A2J0BuTCRpiYkkLTGRpCUmkrTERJKWmEjSEp/8ECCbAHkDkJO2OQHyBMhJ27wByLe1zS0gN9rmJ7TNjbZ5AmSLiSQtMZGkJSaStMREkpaYSNISE0laYiJJS3zykrZR0jY/oW1OgJy0zZO2uQHkDUBO2uZW29wC8oa2eUPbbDGRpCUmkrTERJKWmEjSEhNJWmIiSUuUPyJJC0wkaYmJJC0xkaQlJpK0xESSlphI0hITSVpiIklLTCRpiYkkLTGRpCUmkrTERJKW+D8xxc95ZyU6MwAAAABJRU5ErkJggg==' alt='Instagram QR code'>
+        <div class='qr-label'>Instagram</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class='footer'>wynnsrepairshop &bull; All links open in a new tab</div>
+
+</div>
+</body>
+</html>
